@@ -119,7 +119,7 @@ function createStudentCard(student) {
         const option = recordsSelect.selectedOptions[0]; if (!option) return;
         const record = JSON.parse(option.dataset.record);
         const date = new Date(record.date).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Karachi' });
-        if (!confirm(`Delete this quiz record for ${student.name}?\nRoll ${student.rollNum} \u00b7 ${grade} \u00b7 ${ReportUtils.section(student)}\n${date} \u00b7 ${record.score}/${record.total} (${record.percentage}%)\n\nOnly this quiz record will be removed. This cannot be undone.`)) return;
+        if (!await QuizNotice.confirm(`Delete this quiz record for ${student.name}?\nRoll ${student.rollNum} \u00b7 ${grade} \u00b7 ${ReportUtils.section(student)}\n${date} \u00b7 ${record.score}/${record.total} (${record.percentage}%)\n\nOnly this quiz record will be removed. This cannot be undone.`)) return;
         deleteRecordButton.disabled = true; recordsStatus.textContent = 'Deleting\u2026';
         try {
             const data = await request(`/admin/students/${student.id}/quiz-records/${record.id}`, { attemptId: record.attemptId }, 'DELETE');
@@ -132,7 +132,7 @@ function createStudentCard(student) {
     deleteButton.setAttribute('aria-label', `Delete ${student.name}`); deleteButton.title = `Delete ${student.name}`;
     deleteButton.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/></svg>';
     deleteButton.onclick = async () => {
-        if (!confirm(`Delete ${student.name}'s account and all of their quiz results and assignment submissions? This cannot be undone.`)) return;
+        if (!await QuizNotice.confirm(`Delete ${student.name}'s account and all of their quiz results and assignment submissions? This cannot be undone.`)) return;
         deleteButton.disabled = true;
         try { const data = await request(`/admin/students/${student.id}`, undefined, 'DELETE'); $('account-message').textContent = data.message; await load(); }
         catch (error) { $('account-message').textContent = error.message; deleteButton.disabled = false; }
@@ -140,7 +140,7 @@ function createStudentCard(student) {
     const resetPin = node('button', 'Reset PIN');
     resetPin.type = 'button'; resetPin.className = 'btn-secondary';
     resetPin.onclick = async () => {
-        if (!confirm(`Reset PIN for ${student.name} (roll ${student.rollNum})? The student will need to sign in and create a new PIN.`)) return;
+        if (!await QuizNotice.confirm(`Reset PIN for ${student.name} (roll ${student.rollNum})? The student will need to sign in and create a new PIN.`)) return;
         resetPin.disabled = true;
         try {
             const result = await request(`/admin/students/${encodeURIComponent(student.id)}/reset-pin`, {});

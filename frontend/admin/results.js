@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         finally { button.textContent = label; if (current === requestId) disableExports(!rows.length); }
     }));
     $('clear-results-btn').addEventListener('click', async () => {
-        if (!confirm('Are you sure you want to delete ALL results from the database?')) return;
+        if (!await QuizNotice.confirm('Are you sure you want to delete ALL results from the database?')) return;
         const button = $('clear-results-btn'); button.disabled = true;
         try {
             const response = await fetch(`${BACKEND_URL}/api/results`, { method: 'DELETE', headers: authHeaders() });

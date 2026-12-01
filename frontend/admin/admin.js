@@ -559,7 +559,7 @@ questionForm.addEventListener('submit', async function (event) {
         const data = await response.json();
 
         if (response.ok) {
-            alert(submittedQuestionId ? 'Question updated!' : 'Question saved to database successfully!');
+            await QuizNotice.alert(submittedQuestionId ? 'Question updated!' : 'Question saved to database successfully!');
             resetForm({ keepGrade: true });
             if (submittedQuestionId) {
                 activateTab('manage');
@@ -568,7 +568,7 @@ questionForm.addEventListener('submit', async function (event) {
             if (Number(questionGradeSelect.value) === submittedGrade) quizTimeInput.value = quizTime;
             if (!submittedQuestionId) loadQuestionList();
         } else if (response.status === 401) {
-            alert('Your session expired. Please log in again.');
+            await QuizNotice.alert('Your session expired. Please log in again.');
             localStorage.removeItem('adminToken');
             showLoggedOutView();
         } else {
@@ -707,7 +707,7 @@ function startEditQuestion(q) {
 }
 
 async function deleteQuestion(id) {
-    if (!confirm('Delete this question?')) return;
+    if (!await QuizNotice.confirm('Delete this question?')) return;
     try {
         const response = await fetch(`${BACKEND_URL}/api/admin/questions/${id}`, {
             method: 'DELETE',
@@ -719,10 +719,10 @@ async function deleteQuestion(id) {
             localStorage.removeItem('adminToken');
             showLoggedOutView();
         } else {
-            alert('Could not delete question.');
+            await QuizNotice.alert('Could not delete question.');
         }
     } catch (error) {
-        alert('Could not connect to server.');
+        await QuizNotice.alert('Could not connect to server.');
     }
 }
 
@@ -731,7 +731,7 @@ clearBtn.addEventListener('click', async function () {
     const grade = filterGradeSelect.value;
     if (clearBtn.disabled || grade === '' || loadedQuestionGrade !== grade) return;
     const label = gradeLabel(grade);
-    if (confirm(`Delete all ${loadedQuestionCount} saved questions for ${label}? Other grades will keep their questions. This cannot be undone.`)) {
+    if (await QuizNotice.confirm(`Delete all ${loadedQuestionCount} saved questions for ${label}? Other grades will keep their questions. This cannot be undone.`)) {
         clearingQuestions = true;
         filterGradeSelect.disabled = true;
         updateClearQuestionsButton();
@@ -743,17 +743,17 @@ clearBtn.addEventListener('click', async function () {
             });
             if (response.ok) {
                 const data = await response.json();
-                alert(`${data.deletedCount} questions deleted for ${label}.`);
+                await QuizNotice.alert(`${data.deletedCount} questions deleted for ${label}.`);
                 await loadQuestionList();
             } else if (response.status === 401) {
                 localStorage.removeItem('adminToken');
                 showLoggedOutView();
             } else {
                 const data = await response.json();
-                alert(data.error || 'Error deleting questions.');
+                await QuizNotice.alert(data.error || 'Error deleting questions.');
             }
         } catch (error) {
-            alert('Could not connect to server to delete questions.');
+            await QuizNotice.alert('Could not connect to server to delete questions.');
         } finally {
             clearingQuestions = false;
             filterGradeSelect.disabled = false;
@@ -903,12 +903,12 @@ assignmentForm.addEventListener('submit', async function (event) {
         const data = await response.json();
 
         if (response.ok) {
-            alert('Assignment uploaded successfully!');
+            await QuizNotice.alert('Assignment uploaded successfully!');
             assignmentForm.reset();
             assignmentMaxMarksInput.value = 100;
             loadAssignments();
         } else if (response.status === 401) {
-            alert('Your session expired. Please log in again.');
+            await QuizNotice.alert('Your session expired. Please log in again.');
             localStorage.removeItem('adminToken');
             showLoggedOutView();
         } else {
@@ -961,7 +961,7 @@ async function loadAssignments() {
 }
 
 async function deleteAssignment(id) {
-    if (!confirm('Delete this assignment and its files? Graded marks will stay in reports.')) return;
+    if (!await QuizNotice.confirm('Delete this assignment and its files? Graded marks will stay in reports.')) return;
     try {
         const response = await fetch(`${BACKEND_URL}/api/admin/assignments/${id}`, {
             method: 'DELETE',
@@ -973,10 +973,10 @@ async function deleteAssignment(id) {
             localStorage.removeItem('adminToken');
             showLoggedOutView();
         } else {
-            alert('Could not delete assignment.');
+            await QuizNotice.alert('Could not delete assignment.');
         }
     } catch (error) {
-        alert('Could not connect to server.');
+        await QuizNotice.alert('Could not connect to server.');
     }
 }
 
@@ -990,7 +990,7 @@ async function downloadSubmission(submission) {
             headers: authHeaders()
         });
         if (!response.ok) {
-            alert('Could not download file.');
+            await QuizNotice.alert('Could not download file.');
             return;
         }
         const blob = await response.blob();
@@ -1003,7 +1003,7 @@ async function downloadSubmission(submission) {
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
     } catch (error) {
-        alert('Could not connect to server.');
+        await QuizNotice.alert('Could not connect to server.');
     }
 }
 

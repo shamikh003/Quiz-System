@@ -161,7 +161,7 @@ $('login-form').onsubmit = async event => {
 };
 $('logout-btn').onclick = async () => {
  if (active) {
-  if (!confirm(t('leaveQuiz'))) return;
+  if (!await QuizNotice.confirm(t('leaveQuiz'))) return;
   persistSelection({ advance: false });
   try { if (savePromise) await savePromise; if (pendingCount()) await drainSaves(); }
   catch (error) { notify(error.message); return; }

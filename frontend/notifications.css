@@ -1,0 +1,50 @@
+dialog.qb-notice {
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    width: min(400px, calc(100% - 32px));
+    max-width: calc(100% - 32px);
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    margin: auto;
+    padding: 18px 24px;
+    border: 1px solid var(--border, #dfe3f0);
+    border-top: 5px solid #fff000;
+    border-radius: 16px;
+    background: var(--surface, #fff);
+    color: var(--text-primary, #18244d);
+    box-shadow: 0 18px 54px #0c123426;
+    text-align: center;
+    font: 400 15px/1.5 var(--font-ui, "Segoe UI", sans-serif);
+}
+dialog.qb-notice::backdrop { background: #101a4366; }
+.qb-notice .qb-notice-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: var(--accent-subtle, #eeecff);
+    color: var(--accent, #21159b);
+    font-size: 24px;
+}
+.qb-notice h2 { margin: 10px 0 5px; font: 600 20px/1.3 var(--font-ui, "Segoe UI", sans-serif); color: inherit; }
+.qb-notice p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; color: var(--text-secondary, #56617e); }
+.qb-notice .qb-notice-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+.qb-notice .qb-notice-actions button {
+    width: auto;
+    min-width: 104px;
+    min-height: 44px;
+    margin: 0;
+    padding: 9px 16px;
+    border: 1px solid var(--border, #dfe3f0);
+    border-radius: 9px;
+    background: var(--surface, #fff);
+    color: var(--text-primary, #18244d);
+    box-shadow: none;
+    font: inherit;
+    cursor: pointer;
+}
+.qb-notice .qb-notice-actions .qb-notice-primary { background: #21159b; color: #fff; border-color: #21159b; }
+.qb-notice button:focus-visible { outline: 2px solid var(--accent, #21159b); outline-offset: 3px; }
