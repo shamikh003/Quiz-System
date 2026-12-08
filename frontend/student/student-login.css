@@ -1,5 +1,18 @@
 .student-portal #login-container.student-login-card { max-width: 900px; margin: 28px auto 0; overflow: hidden; border: 1px solid var(--border); border-top: 7px solid var(--gold); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-lg); }
-.student-login-card > .qb-loader-slot { margin: 18px 28px 0; }
+.student-login-card > #student-login-loader:not([hidden]) {
+    position: absolute; inset: 0; z-index: 5; margin: 0;
+    display: grid; place-items: center; padding: 16px;
+    background: rgb(245 246 255 / 70%); border-radius: inherit;
+}
+.student-login-card > #student-login-loader .qb-loader-auth {
+    width: min(100%, 280px); min-height: 0; margin: 0; padding: 18px 20px;
+}
+#student-login-loader .qb-loader-identity { flex-direction: row; gap: 12px; text-align: start; }
+#student-login-loader .qb-loader-emblem { flex: 0 0 36px; width: 36px; height: 36px; border-radius: 9px; }
+#student-login-loader .qb-loader-emblem svg { width: 20px; height: 20px; }
+#student-login-loader .qb-loader-brand { margin: 0 0 2px; font-size: 20px; }
+#student-login-loader .qb-loader-label { font-size: 13px; }
+#student-login-loader .qb-loader-dots { margin-top: 12px; }
 .student-login-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(320px, 1.1fr); gap: 32px; padding: 36px; }
 .student-login-entry { align-self: start; min-width: 0; }
 .student-login-kicker { display: block; margin-bottom: 9px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -51,7 +64,7 @@ body.student-app:has(#login-container:not(.hidden)) .student-app-header {
     flex-shrink: 0; margin: 0 0 16px; padding: 12px 18px;
 }
 .student-portal #login-container.student-login-card {
-    width: 100%; max-width: none; margin: 0; border-top-width: 5px; flex: 1;
+    position: relative; width: 100%; max-width: none; margin: 0; border-top-width: 5px; flex: 1;
 }
 .student-login-grid { gap: clamp(24px, 4vw, 64px); padding: clamp(24px, 3vw, 48px); }
 .student-login-entry { align-self: center; width: 100%; max-width: 600px; justify-self: center; }
